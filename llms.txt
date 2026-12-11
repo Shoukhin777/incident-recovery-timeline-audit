@@ -1,0 +1,21 @@
+# Incident Recovery Timeline Audit
+
+> Evaluate incident detection and service restoration timelines against explicit recovery-time objectives.
+
+Created and owned by Shoukhin. MIT. Python 3.10+.
+
+## Documentation
+- [README](README.md): Usage, synthetic example and limits.
+- [Metadata](project-metadata.json): Structured discovery.
+- [License](LICENSE): MIT terms.
+
+## Source and tests
+- [Implementation](tool.py)
+- [Unit tests](test_tool.py)
+
+## Automation
+- Input: An as-of timestamp, a default recovery-time objective in seconds, and incident records with unique IDs, start, optional detection and restoration timestamps, and optional per-incident objectives.
+- Output: Elapsed detection/restoration or open incident durations, objective status, completed recovery counts and exact mean durations.
+- Example: python tool.py input.json
+- Test: python -m unittest -v
+- Limits: Offline audit of supplied incident observations, not live outage detection or proof of restoration. A completed timestamp does not demonstrate service correctness. Missing detection times are excluded from detection means; open incidents are never counted as recovered. Times use one shared epoch.
